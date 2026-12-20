@@ -1,0 +1,32 @@
+{
+  "name": "vatproof-cli",
+  "version": "1.0.0",
+  "description": "Zero-dependency CLI for EU VIES VAT validation, French INSEE SIRET/SIREN lookup, IBAN Mod-97/BIC check, Factur-X EN 16931 XML validation & RFC 3161 KYB proofs via VatProof (Creasework).",
+  "bin": {
+    "vatproof": "./vatproof.js"
+  },
+  "main": "./vatproof.js",
+  "files": [
+    "vatproof.js",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "eu-vat",
+    "vies",
+    "siret",
+    "siren",
+    "iban",
+    "factur-x",
+    "en-16931",
+    "kyb",
+    "rfc3161",
+    "compliance",
+    "cli"
+  ],
+  "author": "Creasework <hello@creasework.com>",
+  "homepage": "https://vatproof.creasework.com",
+  "license": "MIT"
+}
