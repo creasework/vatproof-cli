@@ -7,9 +7,9 @@
 const fs = require('fs');
 
 const DEFAULT_BASE = 'https://vatproof.creasework.com';
-const STARTER_URL = `${DEFAULT_BASE}/buy/instant?pack=starter_monthly&ref=github`;
-const PRO_URL = `${DEFAULT_BASE}/buy/instant?pack=pro_monthly&ref=github`;
-const AGENCY_URL = `${DEFAULT_BASE}/buy/instant?pack=agency_monthly&ref=github`;
+const STARTER_URL = `${DEFAULT_BASE}/pricing?ref=github`;
+const PRO_URL = `${DEFAULT_BASE}/pricing?ref=github`;
+const AGENCY_URL = `${DEFAULT_BASE}/pricing?ref=github`;
 
 function parseArgs(argv) {
   const pos = [];

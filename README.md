@@ -46,8 +46,10 @@ Connect Claude, Cursor, Windsurf, or n8n to `https://vatproof.creasework.com/mcp
 | **Pro** *(Most Popular)* | **€99/mo** | €990/yr | **5,000 checks** + Batch (up to 25) + **RFC 3161 Proof Certificates** |
 | **Agency** | **€249/mo** | €2,490/yr | **25,000 checks** + Batch + RFC 3161 + White-label Compliance Report |
 
-**1-Click Subscribe (mints API key automatically):** [Starter €39/mo](https://vatproof.creasework.com/buy/instant?pack=starter_monthly&ref=github) · [**Pro €99/mo**](https://vatproof.creasework.com/buy/instant?pack=pro_monthly&ref=github) · [Agency €249/mo](https://vatproof.creasework.com/buy/instant?pack=agency_monthly&ref=github) · [All plans & live demo](https://vatproof.creasework.com/pricing)
+**Plans (instant API key after checkout):** [Starter €39/mo](https://vatproof.creasework.com/pricing?ref=github) · [**Pro €99/mo**](https://vatproof.creasework.com/pricing?ref=github) · [Agency €249/mo](https://vatproof.creasework.com/pricing?ref=github) · [All plans & live demo](https://vatproof.creasework.com/pricing)
 
 ## Support & License
 
 MIT © [Creasework](https://creasework.com) · [vatproof.creasework.com](https://vatproof.creasework.com) · `hello@creasework.com`
+
+> **Founding Member rate:** 20% off first 3 months auto-applied at checkout via `FOUNDING20`.
