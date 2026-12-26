@@ -1,15 +1,15 @@
 #!/usr/bin/env node
 'use strict';
 // Zero-dependency CLI for VatProof (Creasework — https://vatproof.creasework.com).
-// Deterministic EU VIES VAT validation, French INSEE SIRET/SIREN lookup, ISO 13616 IBAN Mod-97/BIC check,
-// Factur-X / EN 16931 XML validation & optional RFC 3161 KYB compliance proof. Zero LLM calls.
+// Deterministic French INSEE SIRET/SIREN lookup, ISO 13616 IBAN Mod-97/BIC check, Factur-X / EN 16931
+// XML validation, free pass-through EU VIES check & optional RFC 3161 technical proof.
+// Hosted on OVHcloud Canada — zero LLM calls. Pre-validation tool (NOT a certified French PDP).
 
 const fs = require('fs');
 
 const DEFAULT_BASE = 'https://vatproof.creasework.com';
-const STARTER_URL = `${DEFAULT_BASE}/pricing?ref=github`;
-const PRO_URL = `${DEFAULT_BASE}/pricing?ref=github`;
-const AGENCY_URL = `${DEFAULT_BASE}/pricing?ref=github`;
+const PRICING_URL = `${DEFAULT_BASE}/pricing?ref=github`;
+const SUITE_PRICING_URL = 'https://creasework.com/pricing/';
 
 function parseArgs(argv) {
   const pos = [];
@@ -44,7 +44,8 @@ function requireKey(flags) {
   if (!k) {
     console.error('Missing API key. Pass --api-key KEY or set VATPROOF_API_KEY.');
     console.error('Free key (25 checks/mo, no signup): vatproof free-key');
-    console.error(`Starter €39/mo (1,000 checks): ${STARTER_URL}`);
+    console.error(`Solo €7.20/mo (250 checks, FOUNDING20): ${PRICING_URL}`);
+    console.error(`Builder Pass €23.20/mo (all 7 APIs / 83 MCP tools, 7/7 instant): ${SUITE_PRICING_URL}`);
     process.exit(1);
   }
   return k;
@@ -58,7 +59,7 @@ function printHttpError(status, body, label) {
   } catch {}
   console.error(`Error (${label}, HTTP ${status}): ${msg}`);
   if (status === 401 || status === 402 || status === 429) {
-    console.error(`Upgrade (2 mo free annual): Starter €39/mo ${STARTER_URL} | Pro €99/mo (Batch + RFC 3161) ${PRO_URL}`);
+    console.error(`Upgrade (FOUNDING20 -20% × 3 mo): Solo €7.20/mo / Pro (Batch + RFC 3161) ${PRICING_URL} | Builder Pass €23.20/mo (7/7 instant) ${SUITE_PRICING_URL}`);
   }
 }
 
@@ -73,25 +74,26 @@ async function apiJson(base, path, opts = {}) {
 }
 
 function usage() {
-  console.log(`vatproof-cli — EU VAT (VIES), FR SIRET/SIREN, IBAN/BIC & Factur-X Validator (Creasework)
+  console.log(`vatproof-cli — FR SIRET/SIREN, IBAN/BIC, Factur-X EN 16931 & Free VIES Check (Creasework)
 
 Usage:
   vatproof free-key                                                  Mint a free API key (25 checks/mo)
-  vatproof vat <VAT_ID> [--requester FR...]                          EU VIES validation (optional requester consultation ID)
+  vatproof vat <VAT_ID> [--requester FR...]                          Free pass-through EU VIES check (e.g. FR23334175221)
   vatproof siret <SIRET_OR_SIREN>                                    Official French INSEE company lookup
   vatproof iban <IBAN> [--bic BIC]                                   ISO 13616 Mod-97 & SEPA / BIC check
   vatproof facturx <file.xml>                                        Validate Factur-X / EN 16931 CII or UBL XML
-  vatproof kyb [--vat ID] [--siret ID] [--iban IBAN] [--bic BIC] [--rfc3161]  All-in-one KYB compliance check
+  vatproof kyb [--vat ID] [--siret ID] [--iban IBAN] [--bic BIC] [--rfc3161]  All-in-one KYB pre-validation
   vatproof account                                                   Check remaining credits & active plan
 
 Env:
   VATPROOF_API_KEY   Your VatProof API key
   VATPROOF_BASE_URL  Override API base URL (default ${DEFAULT_BASE})
 
-Plans (2 mo free annual):
-  Starter €39/mo  (1,000 checks)                        ${STARTER_URL}
-  Pro     €99/mo  (5,000 checks + Batch + RFC 3161)     ${PRO_URL}
-  Agency  €249/mo (25,000 checks + White-label Reports) ${AGENCY_URL}`);
+Plans (FOUNDING20 -20% × 3 mo auto-applied; 2 mo free annual; NOT a certified PDP):
+  Solo    €7.20/mo  (reg. €9,  250 checks/mo)                 ${PRICING_URL}
+  Starter €31.20/mo (reg. €39, 1,000 checks/mo)               ${PRICING_URL}
+  Pro     €79.20/mo (reg. €99, 5,000 checks + Batch/RFC 3161) ${PRICING_URL}
+  Builder €23.20/mo (all 7 APIs / 83 MCP tools, 7/7 instant)  ${SUITE_PRICING_URL}`);
 }
 
 async function main() {
